@@ -1,0 +1,48 @@
+---
+title: "Currency, timezone, and language preferences"
+description: "Adjust currency, date format, timezone, and interface language in Olympus Billing Solutions to match your business locale and reporting requirements."
+---
+
+The **Regional** section in Configuración allows you to adapt Olympus Billing Solutions to your business's locale preferences, including the display currency, date format, timezone, and interface language. These settings apply across the entire platform and ensure that invoices, reports, and timestamps are presented consistently for your team and your customers.
+
+## Regional settings overview
+
+| Setting | Default | Options |
+|---------|---------|---------|
+| Moneda | RD$ - Peso Dominicano | RD$, US$ |
+| Formato de Fecha | DD-MM-YYYY | DD-MM-YYYY, MM-DD-YYYY, YYYY-MM-DD |
+| Zona Horaria | America/Santo_Domingo | America/Santo_Domingo |
+| Idioma | Español | Español, English |
+
+<Note>
+  Regional settings apply system-wide. All users in your organization see the same regional format.
+</Note>
+
+## Currency
+
+Olympus supports two currency display options:
+
+- **RD$ - Peso Dominicano** (default) — All monetary fields, invoice totals, and reports display amounts in Dominican pesos using the `RD$` symbol.
+- **US$ - Dólar** — Switches the currency symbol to `US$` across all monetary fields and printed documents. Select this option if your business primarily invoices in US dollars.
+
+<Tip>
+  If you frequently invoice in USD, set Moneda to US$ so amounts are correctly labeled on printed invoices.
+</Tip>
+
+## Date format
+
+The date format controls how dates appear throughout the platform — in invoice lists, due date fields, reports, and all date pickers. Three formats are available:
+
+- **DD-MM-YYYY** (default) — The standard format used in the Dominican Republic. Example: `05-05-2026`.
+- **MM-DD-YYYY** — Common in the United States. Example: `05-05-2026`.
+- **YYYY-MM-DD** — ISO 8601 format, useful for data exports and integrations requiring a sortable date string. Example: `2026-05-05`.
+
+## Timezone
+
+Olympus is fixed to **America/Santo_Domingo (AST, UTC-4)**, the official timezone of the Dominican Republic. All invoice timestamps, event logs, and scheduled notifications use this timezone. This setting cannot currently be changed, ensuring consistency across all branches regardless of where users are accessing the platform.
+
+## Language
+
+The interface language can be set to either **Español** (default) or **English**. Changing the language updates all menu labels, button text, column headers, and system messages for every user in the organization.
+
+After selecting a language and clicking **Guardar Cambios**, the interface reloads in the chosen language automatically.

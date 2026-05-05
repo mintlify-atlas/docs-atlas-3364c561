@@ -1,0 +1,85 @@
+---
+title: "Deploying and self-hosting Olympus Billing Solutions"
+description: "Build and deploy Olympus Billing Solutions: set up Supabase, configure environment variables, run migrations, and serve the compiled SPA on any static host."
+---
+
+Olympus Billing Solutions is a Vite-powered React SPA that can be deployed to any static file host. The backend is provided by a Supabase project that you configure separately.
+
+## Prerequisites
+
+Before deploying, ensure you have the following:
+
+- **Node.js 18+** or the **Bun** runtime installed locally
+- A **Supabase project** (free tier or higher) at [supabase.com](https://supabase.com)
+- A **static hosting service** — Vercel, Netlify, Cloudflare Pages, or any web server capable of serving static files and handling SPA routing
+
+## Setting up Supabase
+
+<Steps>
+  <Step title="Create a Supabase project">
+    Go to [supabase.com](https://supabase.com) and create a new project. Choose the region closest to your users for the best latency.
+  </Step>
+  <Step title="Copy your project credentials">
+    In the Supabase dashboard, go to **Project Settings → API**. Copy your **Project URL** and **Project API key** (the `anon` / public key). You will need both to configure the application.
+  </Step>
+  <Step title="Run the database migrations">
+    Apply the migration files from `supabase/migrations/` to your project in chronological order. Open the **SQL Editor** in the Supabase dashboard, paste the contents of each `.sql` file, and run them one at a time:
+
+    1. `20260331181853_67097bb3-373c-446a-a9d1-e8f31b88415f.sql` — creates the `app_role` enum, the `profiles` table, RLS policies, and the auto-profile trigger
+    2. `20260402071343_57ff5579-19b3-47e5-9f1a-8edf0b8a1c74.sql` — creates the `clientes`, `productos`, `facturas`, `factura_items`, `notificaciones`, and `actividades` tables
+
+    Alternatively, use the Supabase CLI (`supabase db push`) if you have it configured.
+
+    <Note>
+      The application uses Supabase Row Level Security (RLS). Do not disable RLS on any table — all policies are required for the app to function correctly.
+    </Note>
+  </Step>
+  <Step title="Enable email authentication">
+    In the Supabase dashboard, go to **Authentication → Providers** and confirm that **Email** is enabled. New users register with email and password; the `on_auth_user_created` trigger automatically creates their profile row on first signup.
+  </Step>
+</Steps>
+
+## Configuring the application
+
+The Supabase client reads its connection details from two environment variables. Create a `.env` file in the project root with your project's values:
+
+```bash .env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-key-here
+```
+
+These values are embedded into the static bundle at build time by Vite. Do not commit your `.env` file to version control — add it to `.gitignore`.
+
+## Building for production
+
+Install dependencies and run the build command:
+
+```bash
+npm install
+npm run build
+```
+
+Vite outputs the compiled application to the `dist/` directory. Upload the contents of `dist/` to your static hosting provider. For SPA routing to work correctly, configure your host to serve `index.html` for all routes (often called "rewrite all 404s to index.html" or "SPA mode").
+
+## Development server
+
+For local development, start the Vite dev server:
+
+```bash
+npm run dev
+```
+
+The development server starts at `http://localhost:8080`. Hot Module Replacement (HMR) is enabled by default, with the error overlay disabled. The `@` path alias resolves to `src/` for imports.
+
+## Running migrations
+
+Each file in `supabase/migrations/` must be applied in chronological filename order. The filename prefix is a timestamp — apply the earliest timestamp first. If you run them out of order, foreign key and type dependencies will cause the migrations to fail.
+
+You can run migrations using one of two approaches:
+
+- **Supabase dashboard:** Copy the contents of each `.sql` file and execute it in the **SQL Editor**.
+- **Supabase CLI:** Run `supabase db push` from the project root after authenticating with `supabase login` and linking your project with `supabase link`.
+
+<Tip>
+  For production, configure a custom domain in your hosting provider and update the `emailRedirectTo` value in the signup flow (`src/context/AuthContext.tsx`) to match your production URL. This ensures email confirmation links redirect users to the correct domain.
+</Tip>

@@ -1,0 +1,89 @@
+---
+title: "Managing users and roles in Olympus Billing"
+description: "Add users, assign roles, and control module access in Olympus Billing Solutions. Covers all five built-in roles, the new user form, and deactivation."
+---
+
+The **Usuarios** module is the central place for controlling who can access Olympus Billing Solutions and what they can do once they are in. Every person who uses the platform needs a user account with an assigned role. Roles determine which modules appear in the sidebar and what actions a user can take. Getting this right from the start keeps sensitive operations—like system configuration and billing—in the right hands.
+
+<Warning>
+  Only Administradores can access the Usuarios module. Assign this role carefully—Administrators can create other Administrators.
+</Warning>
+
+## The five roles
+
+Olympus Billing Solutions includes five built-in roles. Each role is designed around a specific job function, so you can grant the access a person needs without exposing unrelated parts of the system.
+
+<AccordionGroup>
+  <Accordion title="Administrador">
+    Full access to every module in the platform, including **Configuración** and **Usuarios**. Administrators can create and deactivate users, modify role permissions, and change system-wide settings. Reserve this role for owners, IT managers, or anyone responsible for the platform itself.
+  </Accordion>
+
+  <Accordion title="Supervisor">
+    Access to all operational modules plus **Reportes**. Supervisors can oversee day-to-day billing, inventory, and customer activity, and pull reports across the organization. They cannot access **Configuración** or manage other users in the **Usuarios** module.
+  </Accordion>
+
+  <Accordion title="Facturador">
+    Can create and manage invoices in the **Facturación** module, as well as view **Clientes** and **Productos**. Facturadores cannot access **Configuración**, **Usuarios**, or inventory management. This role is suited for billing clerks and accounting staff.
+  </Accordion>
+
+  <Accordion title="Vendedor">
+    Can create quotations and orders through **Cotizaciones** and **Pedidos**, and can look up customer records. Vendedores cannot issue formal invoices, access **Configuración**, or view reports. This role fits sales representatives who work with customers on proposals and purchase orders.
+  </Accordion>
+
+  <Accordion title="Almacenista">
+    Access limited to **Productos** and **Inventario**. Almacenistas can manage stock levels and product records but have no access to billing, customer records, or system settings. Use this role for warehouse and inventory staff.
+  </Accordion>
+</AccordionGroup>
+
+## Adding a new user
+
+To give someone access to Olympus Billing Solutions, create a user account from the Usuarios module. You will set their role and branch during this step.
+
+<Steps>
+  <Step title="Open the Usuarios module">
+    Select **Usuarios** from the sidebar. The module opens to the **Usuarios** tab, which lists all current accounts.
+  </Step>
+  <Step title="Open the new user form">
+    Click **Nuevo Usuario** in the top-right corner. A dialog will appear.
+  </Step>
+  <Step title="Fill in the user's details">
+    Complete all fields in the form:
+
+    | Field | Description |
+    |---|---|
+    | **Nombre Completo** | The user's full name as it will appear in the system |
+    | **Email** | The email address used to sign in |
+    | **Rol** | Select one of the five roles from the dropdown |
+    | **Sucursal** | The branch this user belongs to (e.g., Sede Central, Sucursal Norte) |
+    | **Contraseña** | A temporary password for the account |
+    | **Confirmar Contraseña** | Re-enter the password to confirm |
+  </Step>
+  <Step title="Create the account">
+    Click **Crear Usuario**. The account is created and the user will appear in the list.
+  </Step>
+</Steps>
+
+<Note>
+  The user will receive an email invitation to confirm their account before they can log in.
+</Note>
+
+## User record fields
+
+The Usuarios tab shows a table with one row per account. Each column gives you a snapshot of the user's current status.
+
+| Column | Description |
+|---|---|
+| **Nombre** | The user's full name |
+| **Email** | The email address used to sign in |
+| **Rol** | The role currently assigned to this user |
+| **Sucursal** | The branch the user is assigned to |
+| **Último Acceso** | Date and time the user last signed in |
+| **Estado** | **Activo** — can sign in normally · **Inactivo** — access is suspended |
+
+## Roles management
+
+Click the **Roles** tab to see a card for each of the five roles. Every card displays the role name, a short summary of its permissions, and how many users are currently assigned to it. To adjust what a role can access, click **Editar Permisos** on the relevant card. Changes apply immediately to all users assigned to that role.
+
+## Deactivating a user
+
+To suspend someone's access without permanently removing their account, open their record and set **Estado** to **Inactivo**. An inactive user cannot sign in, but their full history—invoices they created, orders they processed, and audit entries—is preserved. You can reactivate the account at any time by setting **Estado** back to **Activo**.

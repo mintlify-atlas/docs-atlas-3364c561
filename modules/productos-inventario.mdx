@@ -1,0 +1,112 @@
+---
+title: "Products, catalog management, and inventory tracking"
+description: "Manage your product catalog and track real-time stock levels, movements, and valuations across all branches in Olympus Billing Solutions."
+---
+
+The Productos and Inventario modules work together in Olympus Billing Solutions to give you a complete view of your product catalog and physical stock. Productos is where you define each item your business sells — its code, pricing, category, and unit of measure. Inventario builds on that foundation to show you live stock levels, flag items below their minimum threshold, and maintain a full audit trail of every stock entry and exit. Together, they ensure your sales team always has accurate pricing and your warehouse team always knows what needs to be replenished.
+
+## Productos (Product catalog)
+
+### Product fields
+
+Each product in Olympus has the following fields:
+
+| Field | Description |
+|-------|-------------|
+| **Código** | Unique product identifier (e.g. `PRO/P1512R`, `PK-999`). Used as the primary reference on invoices and inventory records. |
+| **Nombre** | Full product name or description (e.g. `Abanico Pared 18" Cremoso 2/1`). |
+| **Categoría** | Product classification. Available categories: `Electrodomésticos`, `Limpieza`, `Alimentos`, `Ferretería`. |
+| **Unidad** | Unit of measure for this product. Options: `UNIDAD`, `SACO`, `CAJA`, `GALÓN`. |
+| **Precio** | Selling price in Dominican pesos (RD$). Displayed on invoices and the product table. |
+| **Stock Inicial** | Starting quantity on hand when the product is first created. Subsequent changes are tracked through inventory movements. |
+
+### Adding a product
+
+<Steps>
+  <Step title="Open the new product dialog">
+    Click **Nuevo Producto** in the top-right corner of the Productos screen.
+  </Step>
+  <Step title="Enter the code and name">
+    Fill in the **Código** field with a unique identifier and the **Nombre** field with the product's full description.
+  </Step>
+  <Step title="Select category and unit">
+    Choose the appropriate **Categoría** from the dropdown (`Electrodomésticos`, `Limpieza`, `Alimentos`, or `Ferretería`), then select the **Unidad** that applies (`UNIDAD`, `SACO`, `CAJA`, or `GALÓN`).
+  </Step>
+  <Step title="Set the price">
+    Enter the selling price in the **Precio (RD$)** field.
+  </Step>
+  <Step title="Enter initial stock">
+    Enter the opening quantity in the **Stock Inicial** field. This sets the baseline that Inventario will track going forward.
+  </Step>
+  <Step title="Save the product">
+    Click **Guardar Producto**. The product now appears in the catalog table and is available for use on invoices.
+  </Step>
+</Steps>
+
+### Table columns
+
+The main Productos table displays the following columns:
+
+| Column | Description |
+|--------|-------------|
+| **Código** | Product code. Click a row to view or edit the product. |
+| **Descripción** | Product name. Searchable using the search bar above the table. |
+| **Categoría** | Product category. |
+| **Unidad** | Unit of measure. |
+| **Precio** | Selling price formatted in RD$. |
+| **Stock** | Current quantity on hand. Values below 100 units are displayed in red as a general low-availability signal. For per-product minimum thresholds, use the Inventario module. |
+
+Use the search bar to filter products by code or name in real time.
+
+<Warning>
+  Deleting a product that appears on existing invoices may affect historical records. Archive products instead of deleting them to preserve the integrity of past transactions.
+</Warning>
+
+---
+
+## Inventario (Stock management)
+
+### Stock view
+
+Switch to the **Inventario** module to see a live snapshot of all stock levels. The **Stock Actual** tab presents the following columns:
+
+| Column | Description |
+|--------|-------------|
+| **Código** | Product code. |
+| **Producto** | Product name. |
+| **Categoría** | Product category. |
+| **Stock** | Current quantity on hand. Shown in red when below the minimum threshold. |
+| **Mín.** | Minimum stock threshold. When Stock falls below this value, the product is flagged as **Bajo**. |
+| **Costo Unit.** | Unit cost in RD$. Used to calculate inventory valuation. |
+| **Valor Total** | Total stock value (`Stock × Costo Unit.`). |
+| **Estado** | `OK` when stock is at or above the minimum; `Bajo` when stock has dropped below the threshold. |
+
+### Low-stock alerts
+
+When any product falls below its minimum stock threshold, a warning banner appears at the top of the Inventario screen indicating how many products are affected. In addition, the **Stock** column value for those products turns red, and their **Estado** badge changes to **Bajo**. This makes it easy to identify which items need to be reordered at a glance without reading through every row.
+
+<Tip>
+  Set minimum stock thresholds on products to get early warning before stock runs out. A well-chosen minimum gives you enough lead time to place a purchase order before you run short.
+</Tip>
+
+### Movement history
+
+Click the **Movimientos** tab to see a full audit log of all stock changes. Every invoice that ships a product and every purchase order that receives stock creates an entry here.
+
+| Column | Description |
+|--------|-------------|
+| **Fecha** | Date the movement was recorded (DD-MM-YYYY). |
+| **Tipo** | `Entrada` for stock received (e.g. from a supplier) or `Salida` for stock shipped (e.g. via an invoice). |
+| **Producto** | Name of the product affected. |
+| **Cantidad** | Number of units moved. |
+| **Referencia** | Source document that triggered the movement. Invoice references use the `FAC-` prefix (e.g. `FAC-000061219`); purchase order references use the `COM-` prefix (e.g. `COM-004521`). |
+
+### Stock valuation
+
+The **Valor Total** column in the Stock Actual view is calculated automatically as:
+
+```
+Valor Total = Stock × Costo Unitario
+```
+
+This gives you a real-time picture of the monetary value tied up in each product line. Use the sum of all Valor Total values as a basis for balance-sheet inventory figures and for identifying which product categories represent the largest capital commitment.

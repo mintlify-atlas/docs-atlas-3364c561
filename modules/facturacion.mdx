@@ -1,0 +1,103 @@
+---
+title: 'Facturación: invoices, orders, and quotations'
+description: 'Create and manage fiscal invoices, customer orders, and quotations — with filtering by status, date range, and client across all sucursales.'
+---
+
+The Facturación module is the core transactional hub of Olympus Billing Solutions. It centralizes all outgoing commercial documents — fiscal invoices (Facturas), pre-invoice customer orders (Pedidos), and sales estimates (Cotizaciones) — under a single interface. Every document is tied to the active sucursal, assigned a sequential number, and tracked through its full lifecycle from creation to settlement or cancellation.
+
+## Document types
+
+The left panel of the Facturación module lists the three document types you can work with. Clicking a type filters the main table to show only documents of that kind.
+
+<AccordionGroup>
+  <Accordion title="Factura (FA) — 799 documents">
+    A standard fiscal invoice issued to a client after a sale is confirmed. Facturas carry the `FA` type code and are the primary document used for DGII fiscal reporting. Once created and set to Activo, a Factura represents a legal obligation and a corresponding receivable on your books.
+  </Accordion>
+  <Accordion title="Pedido — 858 documents">
+    A customer order that captures the client's purchase intent before a formal invoice is issued. Pedidos are used when goods have not yet been dispatched or payment terms have not been agreed upon. A Pedido can be converted to a Factura once the order is confirmed and ready for billing.
+  </Accordion>
+  <Accordion title="Cotización — 234 documents">
+    A non-binding price quotation sent to a client before a sale is committed. Cotizaciones do not affect receivables or revenue figures and are excluded from fiscal reports. They serve as a sales tool for clients who need to approve pricing internally before placing a formal order.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Use the Cotización type to send a quote to a client before committing to a formal invoice. This keeps your fiscal record clean and avoids generating receivables for uncommitted sales.
+</Tip>
+
+## Creating a new invoice
+
+Click the **Nueva Factura** button in the top-right corner of the Facturación module to open the document creation dialog.
+
+<Steps>
+  <Step title="Click Nueva Factura">
+    The creation dialog opens over the main table. All fields are blank by default.
+  </Step>
+  <Step title="Select Tipo de Documento">
+    Choose **Factura**, **Pedido**, or **Cotización** from the dropdown. The document type determines the sequential number series and whether the document is included in fiscal reports.
+  </Step>
+  <Step title="Set the Fecha">
+    The date field defaults to today's date. Adjust it if you are backdating a document to match the actual transaction date.
+  </Step>
+  <Step title="Choose Cliente">
+    Select the client from the dropdown. Only clients with an Activo status appear in this list. If the client is missing, add them first in the Clientes module.
+  </Step>
+  <Step title="Add Observaciones">
+    Enter any internal notes or client-facing comments in the Observaciones text area. This field is optional but useful for payment terms, delivery instructions, or reference numbers.
+  </Step>
+  <Step title="Click Crear Factura">
+    The document is saved, assigned the next sequential number in the selected type's series, and added to the top of the invoice list with a status of Activo.
+  </Step>
+</Steps>
+
+<Warning>
+  Cancelled invoices cannot be reversed — verify all details before saving. If you need to correct an invoice after creation, cancel it and issue a new document with the corrected information.
+</Warning>
+
+## Invoice status values
+
+Every document in Facturación carries one of three status values, displayed as a color-coded badge in the Estado column.
+
+| Status | Badge color | Description |
+|---|---|---|
+| **Activo** | Green | The invoice is valid, active, and counts toward revenue and receivables totals. |
+| **Pendiente** | Amber | The invoice is awaiting payment confirmation, client approval, or internal review before it can be settled. |
+| **Cancelado** | Red | The invoice has been voided. Cancelled documents are retained for audit purposes but excluded from revenue and receivables calculations. |
+
+The status filter in the left panel lets you isolate documents by their current state. The footer of the main table always shows a live count of Activo and Cancelado records for the current filtered view.
+
+## Filtering and searching
+
+The Facturación module provides two complementary ways to narrow the document list.
+
+**Filter panel (left sidebar)**
+
+- **Estado** — Toggle between Todos, Activo, Cancelado, and Pendiente. Only one status filter can be active at a time. Select Todos to clear the filter and show all documents.
+- **Rango de Tiempo** — Set a start and end date using the two date inputs. Documents with an Emisión date outside this range are hidden. The default range covers the current month.
+
+**Search bar (top of the main table)**
+
+Type into the search field to filter by client name or invoice number simultaneously. The filter is case-insensitive and matches partial strings — for example, entering `Vásquez` returns all documents for any client whose name contains that string, and entering `61217` returns the invoice numbered 000061217.
+
+Both filters are additive: an active Estado filter and an active search term are combined with AND logic, so only documents matching both conditions appear.
+
+## Table column reference
+
+The main invoice table displays the following columns for each document:
+
+| Column | Description |
+|---|---|
+| **SUC** | Sucursal branch number (e.g., 01 for the main office) |
+| **Tipo** | Document type code: FA for Factura |
+| **Número** | Sequential document number |
+| **Emisión** | Issue date in DD-MM-YYYY format |
+| **Hora** | Time of creation in 12-hour format |
+| **Cliente** | Client business name as registered in the Clientes module |
+| **MON** | Currency code (RDS = Dominican pesos) |
+| **Total** | Document total, right-aligned, formatted with two decimal places |
+| **Estado** | Current status badge: Activo, Pendiente, or Cancelado |
+| **Usuario** | Username of the staff member who created the document |
+
+## Exporting
+
+The **Exportar** button in the table toolbar downloads the currently filtered list of invoices. The export respects all active filters — Estado, date range, and search term — so you can export a targeted subset of documents rather than the full history. Use this to prepare reports for your accountant or to archive a month's invoices outside the system.

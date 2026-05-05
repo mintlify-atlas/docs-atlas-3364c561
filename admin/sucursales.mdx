@@ -1,0 +1,68 @@
+---
+title: "Managing branches (sucursales) in Olympus Billing"
+description: "Add, rename, and remove business branches in Olympus Billing Solutions and learn how to switch the active branch for invoices and reporting."
+---
+
+Olympus Billing Solutions supports multiple business branches (sucursales). Each invoice, product movement, and user session is tied to a specific branch, allowing you to track performance and operations independently per location. Managing branches correctly ensures your data stays organized and your reports reflect the right scope.
+
+## Default branches
+
+When you first set up Olympus, the system comes pre-configured with three branches representing a central headquarters and two regional locations:
+
+- **OLYMPUS S.R.L - SEDE CENTRAL**
+- **OLYMPUS S.R.L - SUCURSAL NORTE**
+- **OLYMPUS S.R.L - SUCURSAL SUR**
+
+You can rename, add, or remove branches to match your actual business structure at any time.
+
+## Adding a branch
+
+<Steps>
+  <Step title="Open Sucursales settings">
+    Navigate to **Configuración → Sucursales** from the left sidebar.
+  </Step>
+  <Step title="Open the new branch dialog">
+    Click the **Nueva Sucursal** button in the upper-right corner of the Sucursales panel.
+  </Step>
+  <Step title="Enter the branch name">
+    Type the name for your new branch in the **Nombre de la Sucursal** field. Use a descriptive name that identifies the location clearly (e.g., `OLYMPUS S.R.L - SUCURSAL ESTE`).
+  </Step>
+  <Step title="Confirm">
+    Click **Agregar** to save the new branch. It will appear immediately in the branch list and become available in the sucursal selector throughout the application.
+  </Step>
+</Steps>
+
+<Tip>
+  Name branches descriptively (include city or zone) so staff can easily select the correct one when creating invoices or logging transactions.
+</Tip>
+
+## Renaming a branch
+
+<Steps>
+  <Step title="Locate the branch">
+    In **Configuración → Sucursales**, find the branch you want to rename in the list.
+  </Step>
+  <Step title="Enter edit mode">
+    Click the **Editar** button next to the branch name. The name field becomes editable inline.
+  </Step>
+  <Step title="Modify the name">
+    Update the branch name as needed.
+  </Step>
+  <Step title="Save the change">
+    Press **Enter** or click the checkmark button to confirm. The branch name updates everywhere in the system immediately, including the top-bar selector and all dropdown menus.
+  </Step>
+</Steps>
+
+## Removing a branch
+
+To remove a branch, click the **X** button that appears to the right of its name in the branch list. This button is only visible when there are two or more branches — the system prevents you from removing the last remaining branch to ensure the application always has a valid branch context.
+
+<Warning>
+  Removing a branch does not delete historical data but may affect reporting. Only remove branches that have never been used to record transactions.
+</Warning>
+
+## Switching branches
+
+The active branch is displayed in the **sucursal dropdown in the top navigation bar**. Clicking it reveals all available branches. Select a branch to make it active — all invoices, product movements, and documents created after switching will be scoped to the newly selected branch.
+
+Switching branches does not affect previously recorded data. Each transaction retains the branch it was originally assigned to.

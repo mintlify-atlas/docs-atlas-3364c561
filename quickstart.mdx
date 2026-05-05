@@ -1,81 +1,130 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Get started with Olympus Billing Solutions"
+description: "Create your account, configure your company, set up your NCF invoice series, and issue your first invoice — in under 30 minutes."
 ---
 
-## Get started in three steps
+This guide walks you through the essential setup steps to get Olympus Billing Solutions ready for daily operations. By the end you will have a configured company profile, a valid invoice series with your ITBIS rate, at least one client, a product in your catalog, and your first issued invoice.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Create your account">
+    Open Olympus Billing Solutions in your browser. You will be directed to the login page, which displays the **Olympus Bill Systems — Plataforma ERP** sign-in form.
 
-### Step 1: Set up your local environment
+    To register a new account, click **¿No tienes cuenta? Regístrate** below the sign-in form. The form expands to show three fields:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    | Field | Description |
+    |---|---|
+    | **Nombre Completo** | Your full name, e.g. `Carlos Rodríguez` |
+    | **Email** | Your business email address, e.g. `carlos@olympus.com.do` |
+    | **Contraseña** | A password of at least 6 characters |
 
-### Step 2: Deploy your changes
+    Click **Crear Cuenta**. The platform sends a confirmation email to the address you provided — open it and click the confirmation link to activate your account.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    Once confirmed, sign in with your email and password. A user profile is automatically created for you with the **Facturador** role assigned. An Administrador can change your role from the **Usuarios** module after your first login.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <Note>
+      If your organization's Administrador already created your account, use the **Iniciar Sesión** form directly with the credentials they provided — no sign-up step is needed.
+    </Note>
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Configure your company">
+    Before issuing any documents, enter your business information so it appears correctly on all invoices.
 
-### Step 3: Go live
+    Navigate to **Configuración** in the left sidebar, then select **Empresa** from the inner navigation panel. Fill in all of the following fields:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    | Field | Example value |
+    |---|---|
+    | **Nombre Comercial** | `OLYMPUS S.R.L` |
+    | **RNC** | `130-45678-9` |
+    | **Dirección** | `Av. 27 de Febrero #123, Santo Domingo` |
+    | **Teléfono** | `(809) 555-1234` |
+    | **Email** | `info@olympus.com.do` |
+    | **Sitio Web** | `www.olympus.com.do` |
 
-## Next steps
+    Click **Guardar Cambios**. This information is printed on every factura your business issues and must match what is registered with the DGII.
 
-Now that you have your docs running, explore these key features:
+    <Warning>
+      The **RNC** field must match the exact number registered with the Dirección General de Impuestos Internos (DGII). An incorrect RNC will invalidate your issued NCF documents.
+    </Warning>
+  </Step>
 
-<CardGroup cols={2}>
+  <Step title="Set your invoice series">
+    Go to **Configuración → Facturación** to define how your invoices will be numbered and taxed.
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    Configure the following fields:
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    | Field | Description | Example |
+    |---|---|---|
+    | **Serie de Factura** | The NCF series prefix assigned by the DGII for your document type | `B01` |
+    | **Secuencia Actual** | The next sequential number the system will use for the next invoice | `000061220` |
+    | **ITBIS (%)** | The applicable tax rate for your products or services | `18` |
+    | **Días de Crédito por Defecto** | Default payment term in days applied to new invoices | `30` |
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+    Optionally, check **Imprimir factura automáticamente al guardar** if you want the print dialog to open every time you save a new invoice.
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    Click **Guardar Cambios** to apply the settings.
 
-</CardGroup>
+    <Info>
+      Series `B01` is the standard DGII series for Crédito Fiscal invoices issued to other tax-registered legal entities. If your business also invoices individual end consumers, you may need series `B02` (Consumo). Contact your DGII advisor to confirm which series apply to your operation.
+    </Info>
+  </Step>
+
+  <Step title="Add your first client">
+    Navigate to **Clientes** in the left sidebar, then click **Nuevo Cliente**. Fill in the client's details:
+
+    | Field | Description |
+    |---|---|
+    | **Nombre / Razón Social** | The client's trading name or legal entity name |
+    | **RNC / Cédula** | Tax ID (RNC for companies, Cédula for individuals) |
+    | **Teléfono** | Contact phone number |
+    | **Email** | Contact email address |
+    | **Ciudad** | City where the client is located |
+    | **Dirección** | Full mailing or business address |
+
+    Save the record. The client now appears in your directory and will be available to select when creating invoices.
+  </Step>
+
+  <Step title="Add products to your catalog">
+    Navigate to **Productos** in the left sidebar, then click **Nuevo Producto**. Enter the product details:
+
+    | Field | Description |
+    |---|---|
+    | **Código** | Your internal product SKU or barcode, e.g. `ABAN-18` |
+    | **Nombre** | Product display name, e.g. `Abanico de Pared 18" Cremoso` |
+    | **Categoría** | Product category: `Electrodomésticos`, `Limpieza`, `Alimentos`, or `Ferretería` |
+    | **Unidad** | Unit of measure: `UNIDAD`, `SACO`, `CAJA`, or `GALÓN` |
+    | **Precio (RD$)** | Selling price in pesos dominicanos before ITBIS |
+    | **Stock Inicial** | Starting quantity on hand at the current sucursal |
+
+    Save the product. It is now searchable when adding line items to a factura.
+
+    <Note>
+      Stock quantities are tracked per sucursal. If you operate multiple branches, make sure the correct branch is selected in the top bar before setting the initial stock for each location.
+    </Note>
+  </Step>
+
+  <Step title="Create your first invoice">
+    Navigate to **Facturación** in the left sidebar, then click **Nueva Factura**. Complete the invoice form:
+
+    | Field | Description |
+    |---|---|
+    | **Tipo de Documento** | Select `Factura` to issue a final billing document |
+    | **Fecha** | The invoice date — defaults to today |
+    | **Cliente** | Select the client you added in step 4 |
+
+    After filling in the header, add products to the invoice by selecting each item from your catalog. The system calculates line totals and ITBIS automatically based on the rate configured in step 3.
+
+    Click **Guardar** to save and issue the invoice. The system assigns the next available NCF sequence number and sets the invoice status to **Activa**.
+
+    <Info>
+      Invoices with status **Activa** are posted to Cuentas por Cobrar automatically if the client has a credit term greater than 0 days. You can record a payment against the invoice from the **Cuentas x Cobrar** module.
+    </Info>
+  </Step>
+</Steps>
+
+<Tip>
+  If your business has multiple locations, you can switch the active branch at any time using the **sucursal selector** in the top bar. Click the branch name (e.g., `OLYMPUS S.R.L - SEDE CENTRAL`) to open the dropdown and select a different sucursal. All documents you create — facturas, inventory movements, and payments — are recorded under whichever branch is active at the time of creation.
+</Tip>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  Once you have issued your first invoices, the **Dashboard** module provides a live overview of key business metrics: monthly sales volume in RD$, total invoices issued, number of active clients, and outstanding accounts receivable — each compared against the previous month. Weekly and monthly sales charts and a top-products ranking update automatically as new documents are saved.
 </Note>

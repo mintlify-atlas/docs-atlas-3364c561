@@ -1,0 +1,54 @@
+---
+title: "Invoice series, ITBIS, and billing settings"
+description: "Configure NCF invoice series, sequence numbering, ITBIS tax rate, and default credit terms for your business in Olympus Billing Solutions."
+---
+
+The **Facturación** section under Configuración controls the NCF invoice series, sequence numbering, ITBIS tax rate, and default credit terms for your business. Correct billing configuration is required for fiscal compliance with DGII regulations in the Dominican Republic.
+
+## Invoice numbering settings
+
+Navigate to **Configuración → Facturación** to manage the following invoice numbering fields:
+
+**Serie de Factura**
+The NCF (Número de Comprobante Fiscal) prefix assigned to all invoices your business generates. The default value is `B01`, which corresponds to Crédito Fiscal invoices issued to other tax-registered legal entities. Change this only if your business operates under a different NCF type by default.
+
+**Secuencia Actual**
+The current sequence counter appended to the NCF series to form a unique invoice number (e.g., `000061220`). Olympus increments this value automatically each time a new invoice is saved. You should not need to modify this field during normal operations.
+
+<Warning>
+  Changing the Secuencia Actual to a lower number may create duplicate invoice numbers. Only modify this field during initial setup or after consultation with your accountant.
+</Warning>
+
+## Tax configuration
+
+**ITBIS (%)**
+The Impuesto sobre Transferencias de Bienes Industrializados y Servicios rate applied to taxable line items on invoices. The default value is `18`, reflecting the standard Dominican VAT rate set by the DGII. This field accepts numeric input.
+
+<Note>
+  ITBIS changes must align with DGII regulations. Do not change this value without official authorization.
+</Note>
+
+## Credit terms
+
+**Días de Crédito por Defecto**
+Sets the default number of days before an invoice is considered overdue. The system defaults to `30` days. When a new credit invoice is created, Olympus automatically calculates the **Vencimiento** (due date) by adding this value to the invoice date and populating it on the corresponding Cuentas por Cobrar entry.
+
+You can override the credit days on individual invoices at the time of creation if a specific customer has different terms.
+
+## Print on save
+
+The **Imprimir factura automáticamente al guardar** checkbox controls whether the print dialog opens immediately each time an invoice is saved. This option is enabled by default, making it suitable for point-of-sale environments where a printed copy is required for every transaction.
+
+Uncheck this option if your workflow involves batch printing or if invoices are primarily delivered digitally.
+
+## NCF series explained
+
+Olympus supports multiple NCF series to cover different fiscal scenarios. The following are the most common types relevant to the Serie de Factura setting:
+
+| Serie | Type |
+|-------|------|
+| B01 | Crédito Fiscal (for tax-registered businesses) |
+| B02 | Consumo (for end consumers) |
+| B14 | Régimen Especial (special tax regime) |
+
+Consult your accountant or the DGII to confirm which series applies to your business registration type before changing this value.

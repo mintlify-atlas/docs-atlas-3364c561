@@ -1,0 +1,72 @@
+---
+title: "Technology stack and architecture overview"
+description: "Overview of the frameworks, libraries, and services that power Olympus Billing Solutions, including the React frontend, Supabase backend, and ERP design system."
+---
+
+Olympus Billing Solutions is built on a modern React frontend with a Supabase backend. This page describes the key technologies in the stack for teams customizing or extending the platform.
+
+## Core technologies
+
+<CardGroup cols={2}>
+  <Card title="React 18 + TypeScript" icon="react">
+    Component-based UI with full type safety throughout the application. All components, hooks, and context providers are written in TypeScript.
+  </Card>
+  <Card title="Vite" icon="bolt">
+    Fast build tool and development server. Uses `@vitejs/plugin-react-swc` for rapid HMR and optimized production builds. The `@` path alias resolves to `src/`.
+  </Card>
+  <Card title="Supabase" icon="database">
+    Managed PostgreSQL database, email authentication, and real-time subscriptions. All data persistence and user authentication is handled through the Supabase client SDK.
+  </Card>
+  <Card title="Tailwind CSS" icon="palette">
+    Utility-first styling with custom ERP design tokens defined in `index.css`. Extended with `tailwindcss-animate` for transitions and `@tailwindcss/typography` for prose content.
+  </Card>
+</CardGroup>
+
+<Info>
+  The application is a single-page application (SPA) deployed as static files. All data persistence and authentication is handled by Supabase.
+</Info>
+
+## Key dependencies
+
+The following libraries are direct production dependencies as declared in `package.json`.
+
+| Library | Version | Purpose |
+|---------|---------|---------|
+| `react-router-dom` | ^6.30 | Client-side routing |
+| `@tanstack/react-query` | ^5.83 | Server state management and caching |
+| `@supabase/supabase-js` | ^2.101 | Supabase client SDK |
+| `recharts` | ^2.15 | Chart components (bar, area, pie, line) |
+| `@radix-ui/*` | various | Accessible UI primitives |
+| `react-hook-form` | ^7.61 | Form state management |
+| `zod` | ^3.25 | Schema validation |
+| `date-fns` | ^3.6 | Date formatting utilities |
+| `lucide-react` | ^0.462 | Icon library |
+
+Additional notable dependencies include `sonner` for toast notifications, `cmdk` for command palette, `vaul` for drawer components, `embla-carousel-react` for carousels, and `next-themes` for theme switching.
+
+## Application architecture
+
+The source tree follows a feature-module structure. Each top-level route delegates to a self-contained module under `src/modules/`.
+
+| Directory | Purpose |
+|-----------|---------|
+| `src/pages/` | Top-level route pages (`Index`, `Login`, `NotFound`). Each page renders a feature module or handles redirects. |
+| `src/modules/` | Feature modules (`DashboardModule`, `FacturacionModule`, etc.). Business logic and module-specific components live here. |
+| `src/components/` | Shared UI components, including layout scaffolding and `shadcn/ui`-based primitives generated from Radix UI. |
+| `src/context/` | React context providers. `AuthContext` manages the Supabase session, user object, and profile. |
+| `src/hooks/` | Custom React hooks shared across modules. |
+| `src/integrations/supabase/` | Auto-generated Supabase client (`client.ts`) and TypeScript types (`types.ts`). |
+| `supabase/migrations/` | Ordered SQL migration files that define the full database schema. |
+
+## Design system
+
+Olympus defines a set of ERP-specific CSS utility classes in `index.css` that layer on top of Tailwind. Use these classes in custom components to stay consistent with the platform's visual language.
+
+| Class | Description |
+|-------|-------------|
+| `.erp-table` | Styled data table with alternating row backgrounds and hover states. Apply to `<table>` elements. |
+| `.erp-badge` | Base status pill. Combine with a modifier: `.erp-badge-active`, `.erp-badge-cancelled`, `.erp-badge-pending`, `.erp-badge-draft`. |
+| `.erp-btn` | Base button reset. Combine with `.erp-btn-primary` (filled) or `.erp-btn-secondary` (outlined). |
+| `.erp-card` | Card container with border, rounded corners, and box shadow. |
+| `.erp-metric` | KPI metric card styled for dashboard summary widgets. |
+| `.erp-input` | Standardized form input field with focus ring and error states. |

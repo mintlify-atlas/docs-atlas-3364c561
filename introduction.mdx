@@ -1,0 +1,99 @@
+---
+title: "Olympus Billing Solutions — ERP for Dominican Businesses"
+description: "Learn what Olympus Billing Solutions is, how its modules are organized, which roles control access, and how it handles Dominican Republic tax compliance."
+---
+
+Olympus Billing Solutions is a web-based ERP and billing platform designed specifically for businesses operating in the Dominican Republic. It covers the full commercial cycle — from issuing NCF-compliant invoices and managing client accounts receivable, to tracking product inventory across multiple branches (sucursales). Whether you run a single-location distributor or a multi-branch retail operation, Olympus Bill gives your team a unified workspace to manage sales, collections, and reporting in pesos dominicanos.
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Facturación" icon="file-invoice" href="/modules/facturacion">
+    Issue facturas, pedidos, and cotizaciones with automatic NCF sequencing, ITBIS calculation, and per-branch tracking.
+  </Card>
+  <Card title="Clientes" icon="users" href="/modules/clientes">
+    Maintain a full client directory with RNC/Cédula identification, contact details, credit terms, and transaction history.
+  </Card>
+  <Card title="Inventario" icon="warehouse" href="/modules/productos-inventario">
+    Manage your product catalog and warehouse stock levels, including low-stock alerts and category-based organization.
+  </Card>
+  <Card title="Cuentas por Cobrar" icon="credit-card" href="/modules/cuentas-cobrar">
+    Track outstanding balances, record payments, and monitor overdue accounts with aging reports per client.
+  </Card>
+  <Card title="Reportes" icon="chart-bar" href="/modules/reportes">
+    Generate sales summaries, category breakdowns, monthly trends, and top-product reports exportable for accounting.
+  </Card>
+  <Card title="Configuración" icon="gear" href="/admin/configuracion-empresa">
+    Set up your company data, RNC, invoice series, ITBIS rate, print format, branch structure, and regional settings.
+  </Card>
+</CardGroup>
+
+## How it's organized
+
+Olympus Billing Solutions uses a **module-based navigation** model. The left sidebar lists every functional area of the platform; clicking a module loads its full workspace in the main content area. The sidebar can be collapsed to icon-only mode to maximize screen space.
+
+The nine modules available from the sidebar are:
+
+| Sidebar label | Module | Purpose |
+|---|---|---|
+| Dashboard | `dashboard` | At-a-glance KPIs, weekly/monthly sales charts, recent invoices, and top products |
+| Facturación | `facturacion` | Create and manage facturas, pedidos, and cotizaciones |
+| Clientes | `clientes` | Client directory and contact management |
+| Productos | `productos` | Product catalog, pricing, and categories |
+| Inventario | `inventario` | Stock levels, movements, and warehouse management |
+| Cuentas x Cobrar | `cuentas-cobrar` | Accounts receivable, payment recording, and aging |
+| Reportes | `reportes` | Business intelligence and exportable reports |
+| Configuración | `configuracion` | System-wide settings for the company, branches, and billing |
+| Usuarios | `usuarios` | User accounts and role assignments |
+
+The **top bar** provides global search (`Ctrl + B`), real-time notifications (overdue invoices, low stock, incoming payments), a branch switcher to change the active sucursal, and quick access to your user profile and sign-out.
+
+<Note>
+  All data — invoices, clients, inventory movements — is scoped to the **active sucursal** shown in the top bar. Switch branches before creating documents to ensure they are recorded under the correct location.
+</Note>
+
+## Roles and access
+
+Olympus Billing Solutions uses five predefined roles. Each role grants access to a specific set of modules and actions. Roles are assigned per user and per sucursal by an Administrador.
+
+<AccordionGroup>
+  <Accordion title="Administrador — Full system access">
+    Administrators have unrestricted access to every module, including Usuarios y Roles and all Configuración sections. They can create and deactivate users, assign roles, add or remove sucursales, and modify company-wide billing settings. This role is intended for the business owner or IT manager.
+  </Accordion>
+  <Accordion title="Supervisor — Management and reporting">
+    Supervisors can access all operational modules (Facturación, Clientes, Inventario, Cuentas por Cobrar, Reportes) and view system-wide data across branches. They cannot modify user accounts or core system configuration. This role suits branch managers who need full operational visibility without administrative privileges.
+  </Accordion>
+  <Accordion title="Facturador — Invoice creation and management">
+    Facturadores can create and manage facturas, pedidos, and cotizaciones. They have access to the Clientes directory for client lookups and can view product and inventory data to add line items. This is the default role assigned when a new account is registered through the sign-up form.
+  </Accordion>
+  <Accordion title="Vendedor — Quotes and orders">
+    Vendedores focus on the pre-sale workflow: creating cotizaciones and pedidos for client approval. They have read access to the Clientes and Productos modules to look up pricing and availability but cannot issue final facturas or access financial reports.
+  </Accordion>
+  <Accordion title="Almacenista — Inventory and warehouse">
+    Almacenistas manage stock receiving, warehouse movements, and inventory adjustments. They have full access to the Inventario and Productos modules but cannot issue billing documents or view accounts receivable.
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+  New users registered through the sign-up form are automatically assigned the **Facturador** role. An Administrador must manually promote users to Supervisor or Administrador from the **Usuarios** module.
+</Info>
+
+## Dominican Republic compliance
+
+Olympus Billing Solutions is built with Dominican tax and identification requirements as first-class concerns:
+
+**ITBIS (Impuesto sobre Transferencias de Bienes Industrializados y Servicios)**
+The standard ITBIS rate of 18% is pre-configured and automatically applied to taxable line items when creating invoices. The rate is adjustable in **Configuración → Facturación** if your business operates under a different rate or exemption.
+
+**NCF series (Números de Comprobantes Fiscales)**
+Each invoice is assigned a sequential NCF code that follows the DGII (Dirección General de Impuestos Internos) format. The series prefix (e.g., `B01` for consumidor final, `B02` for crédito fiscal) and the current sequence number are configured in **Configuración → Facturación**. The platform increments the sequence automatically with each issued document.
+
+**RNC / Cédula identification**
+Every client record stores either an RNC (Registro Nacional del Contribuyente) for legal entities or a Cédula number for individuals. These identifiers appear on issued invoices as required by DGII reporting rules.
+
+**Peso dominicano (RD$)**
+All monetary values are displayed and recorded in pesos dominicanos (`RD$`). The regional settings in **Configuración → Regional** allow you to select `RD$ - Peso Dominicano` as the default currency, with the date format set to `DD-MM-YYYY` and the timezone fixed to `America/Santo_Domingo (AST)`.
+
+<Note>
+  Consult your contador or a certified DGII advisor to confirm that your NCF series assignments, ITBIS categories, and reporting obligations are correctly configured before issuing production invoices.
+</Note>

@@ -1,0 +1,71 @@
+---
+title: 'Managing clients and customer records in Olympus'
+description: 'Add, search, and manage client records including RNC, contact details, city, and outstanding balance for every customer in your business.'
+---
+
+The Clientes module is the central registry for every customer your business transacts with in Olympus Billing Solutions. Each client record stores identifying, contact, and fiscal information that is referenced throughout the platform — in invoices, receivables, and reports. Keeping client data accurate and up to date ensures that documents are issued to the correct legal entity and that fiscal identifiers match the DGII registry.
+
+## Client record fields
+
+When creating or reviewing a client, Olympus captures the following fields. All fields should be completed to ensure accurate invoice generation and fiscal reporting.
+
+| Field | Description |
+|---|---|
+| **Nombre / Razón Social** | The client's legal business name (e.g., Comercial Pérez SRL) or an individual's full name. This value appears on all invoices issued to the client. |
+| **RNC / Cédula** | The client's tax identification number. Companies registered with the DGII use a 12-digit RNC. Individual taxpayers use an 11-digit cédula. |
+| **Teléfono** | Primary contact phone number, typically in the format 809-555-0000. |
+| **Email** | Contact email address for sending invoice copies or commercial communications. |
+| **Ciudad** | The city where the client operates. Common values include Moca, Santiago, Santo Domingo, and La Vega. |
+| **Dirección** | Street address, including neighborhood or sector (e.g., Calle 5, Sector Los Jardines). |
+
+<Note>
+  RNC must match the client's DGII registration to ensure fiscal compliance. An incorrect RNC on an invoice can cause that document to be rejected during a tax audit. Verify the RNC at [dgii.gov.do](https://www.dgii.gov.do) before saving a new client record.
+</Note>
+
+## Adding a new client
+
+<Steps>
+  <Step title="Click Nuevo Cliente">
+    The button is in the top-right corner of the Clientes module. Clicking it opens the client creation dialog.
+  </Step>
+  <Step title="Fill in the client fields">
+    Complete all fields in the dialog: Nombre / Razón Social, RNC / Cédula, Teléfono, Email, Ciudad, and Dirección. All fields are free-text inputs. The RNC / Cédula field accepts numeric characters only.
+  </Step>
+  <Step title="Click Guardar Cliente">
+    The client is saved to the registry, assigned an internal Código (e.g., C009), and immediately becomes available for selection in the Facturación module's client dropdown.
+  </Step>
+</Steps>
+
+## Searching clients
+
+The search bar at the top of the client table accepts either a client name or an RNC / Cédula number. The filter is applied in real time as you type and is case-insensitive. Partial matches are supported — entering `Bastidas` returns all clients whose name contains that string, and entering `130000001235` returns the client with that exact RNC.
+
+The search bar filters both the **Nombre / Razón Social** and the **RNC / Cédula** columns simultaneously, so a single query can match on either identifier without switching modes.
+
+## Client status
+
+Each client record carries one of two status values, displayed as a badge in the Estado column of the client table.
+
+| Status | Description |
+|---|---|
+| **Activo** | The client is in good standing and available throughout the platform. Active clients appear in the invoice creation dropdown in Facturación and are counted in the Clientes Activos KPI on the Dashboard. |
+| **Inactivo** | The client has been deactivated. Inactive clients are hidden from invoice dropdowns, which prevents new documents from being issued to them. Their historical invoices and balance remain visible for audit purposes. |
+
+When a client relationship ends or a client is flagged for non-payment, setting their status to Inactivo keeps the record intact without permanently deleting it. This preserves the full transaction history while blocking new issuances.
+
+## Client balance
+
+The **Balance** column in the client table shows the total outstanding receivables owed by each client, denominated in Dominican pesos (RD$). A balance of RD$ 0.00 means the client has no open invoices awaiting payment.
+
+| Client | City | Balance |
+|---|---|---|
+| Comercial Pérez SRL | Moca | RD$ 45,200.00 |
+| Importadora Bastidas | Santiago | RD$ 128,900.00 |
+| Servicios Gómez SRL | Santo Domingo | RD$ 0.00 |
+| Importadora Vásquez | La Vega | RD$ 12,500.00 |
+| Grupo López Comercial | Moca | RD$ 87,300.00 |
+| Distribuidora Rodríguez SRL | Santiago | RD$ 23,400.00 |
+| Comercial De Alimentos Torres | Moca | RD$ 156,000.00 |
+| Inversiones Martínez SRL | Santo Domingo | RD$ 0.00 |
+
+The client balance is calculated from all invoices in Activo and Pendiente status that have not been settled. For a detailed breakdown of outstanding invoices per client, use the Cuentas por Cobrar module.

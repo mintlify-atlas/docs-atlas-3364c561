@@ -1,0 +1,206 @@
+---
+title: "Database schema: profiles table and role definitions"
+description: "Data model reference for Olympus Billing Solutions: profiles table, app_role enum, RLS policies, and all business entity tables from both migrations."
+---
+
+Olympus Billing Solutions uses Supabase (PostgreSQL) as its backend database. This page documents the data model for user profiles and the role-based access control system that governs user permissions.
+
+## profiles table
+
+The `profiles` table stores application-level user data that extends Supabase's built-in `auth.users` table. Each authenticated user has exactly one profile row, linked by `user_id`.
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `user_id` | UUID | — | References `auth.users(id)`, unique per user |
+| `full_name` | TEXT | `''` | User's display name |
+| `avatar_url` | TEXT | NULL | Optional profile photo URL |
+| `role` | app_role | `'facturador'` | User's permission level |
+| `sucursal` | TEXT | `'Sede Central'` | Branch assignment |
+| `created_at` | TIMESTAMPTZ | `now()` | Account creation time |
+| `updated_at` | TIMESTAMPTZ | `now()` | Last modification time |
+
+The `updated_at` column is maintained automatically by a `BEFORE UPDATE` trigger (`update_profiles_updated_at`) that calls `public.update_updated_at_column()`.
+
+## app_role enum
+
+The `app_role` custom enum type defines the five valid permission levels in the system. Every profile row must carry one of these values.
+
+| Role | Description |
+|------|-------------|
+| `admin` | Full system access; can manage users and configuration |
+| `supervisor` | Elevated access for reviewing and approving transactions |
+| `facturador` | Default role; can create and manage invoices |
+| `vendedor` | Sales-focused access for managing clients and orders |
+| `almacenista` | Warehouse access focused on inventory and stock management |
+
+New accounts are assigned `facturador` unless a different role is set by an administrator.
+
+## Row Level Security
+
+Row Level Security (RLS) is enabled on the `profiles` table. Three policies control access:
+
+- **SELECT — Authenticated users can view all profiles.** Any signed-in user can read every row in `profiles`. This is required so that features like user assignment and audit logs can display user names across the application.
+- **UPDATE — Users can update only their own profile.** The policy condition `auth.uid() = user_id` ensures a user can only modify their own row. Role changes must be performed directly in the database by an administrator.
+- **INSERT — Users can insert only their own profile.** The `WITH CHECK (auth.uid() = user_id)` constraint prevents a user from creating a profile record for another user's ID.
+
+<Note>
+  These policies ensure users cannot modify other users' profiles through the application. Role assignment (`admin`, `supervisor`, etc.) must be managed directly via the Supabase dashboard or a privileged server-side function.
+</Note>
+
+## Auto-profile creation
+
+When a new user registers, the `on_auth_user_created` trigger fires automatically after the `INSERT` on `auth.users`. It calls `public.handle_new_user()`, which creates a corresponding `profiles` row using the new user's ID and the `full_name` field from `raw_user_meta_data`. If no name was provided during signup, `full_name` defaults to an empty string.
+
+New profiles are always created with `role = 'facturador'` and `sucursal = 'Sede Central'`. An administrator must update these values manually if a different configuration is required.
+
+## Business data tables
+
+The second migration (`20260402071343`) adds the core business entity tables used throughout the application.
+
+### clientes
+
+Stores all customer records managed in the Clientes module.
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `nombre` | TEXT | — | Client name or business name |
+| `rnc` | TEXT | NULL | RNC or Cédula tax identifier |
+| `telefono` | TEXT | NULL | Contact phone number |
+| `email` | TEXT | NULL | Contact email |
+| `ciudad` | TEXT | NULL | City |
+| `direccion` | TEXT | NULL | Street address |
+| `estado` | TEXT | `'Activo'` | `'Activo'` or `'Inactivo'` |
+| `balance` | DECIMAL(12,2) | `0` | Outstanding receivables balance |
+| `created_at` | TIMESTAMPTZ | `now()` | Record creation time |
+| `updated_at` | TIMESTAMPTZ | `now()` | Last modification time |
+
+### productos
+
+Stores the product catalog managed in the Productos module.
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `codigo` | TEXT | — | Unique product code (e.g. `PRO/P1512R`) |
+| `nombre` | TEXT | — | Product display name |
+| `categoria` | TEXT | NULL | Category: `Electrodomésticos`, `Limpieza`, etc. |
+| `unidad` | TEXT | `'UNIDAD'` | Unit of measure |
+| `precio` | DECIMAL(12,2) | `0` | Selling price in RD$ |
+| `stock` | INTEGER | `0` | Current quantity on hand |
+| `created_at` | TIMESTAMPTZ | `now()` | Record creation time |
+| `updated_at` | TIMESTAMPTZ | `now()` | Last modification time |
+
+### facturas
+
+Stores all billing documents (facturas, pedidos, cotizaciones).
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `numero_factura` | TEXT | — | Unique invoice number (e.g. `000061219`) |
+| `tipo_doc` | TEXT | `'FA'` | Document type code: `FA` for Factura |
+| `fecha` | DATE | `CURRENT_DATE` | Invoice date |
+| `cliente_id` | UUID | NULL | Foreign key to `clientes(id)` |
+| `subtotal` | DECIMAL(12,2) | `0` | Pre-tax line total |
+| `impuesto` | DECIMAL(12,2) | `0` | ITBIS tax amount |
+| `total` | DECIMAL(12,2) | `0` | Invoice total (subtotal + impuesto) |
+| `moneda` | TEXT | `'RDS'` | Currency code (`RDS` = Dominican peso) |
+| `estado` | TEXT | `'Activo'` | Status: `Activo`, `Pendiente`, or `Cancelado` |
+| `usuario_id` | UUID | NULL | Foreign key to `profiles(user_id)` |
+| `created_at` | TIMESTAMPTZ | `now()` | Creation time |
+| `updated_at` | TIMESTAMPTZ | `now()` | Last modification time |
+
+### factura_items
+
+Line items belonging to a factura. Each row represents one product on an invoice.
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `factura_id` | UUID | — | Foreign key to `facturas(id)` (CASCADE delete) |
+| `producto_id` | UUID | NULL | Foreign key to `productos(id)` |
+| `cantidad` | INTEGER | `1` | Quantity ordered |
+| `precio_unitario` | DECIMAL(12,2) | `0` | Unit price at time of invoicing |
+| `subtotal` | DECIMAL(12,2) | `0` | Line total (`cantidad × precio_unitario`) |
+| `created_at` | TIMESTAMPTZ | `now()` | Creation time |
+
+### notificaciones
+
+In-app notifications delivered to users (overdue invoices, low stock, payments received).
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `titulo` | TEXT | — | Notification title |
+| `descripcion` | TEXT | NULL | Notification body text |
+| `leido` | BOOLEAN | `false` | Whether the user has read this notification |
+| `tipo` | TEXT | `'info'` | Notification type (e.g. `info`, `warning`) |
+| `usuario_id` | UUID | NULL | Target user (foreign key to `profiles(user_id)`) |
+| `created_at` | TIMESTAMPTZ | `now()` | Creation time |
+
+### actividades
+
+Audit log of system activity events.
+
+| Column | Type | Default | Description |
+|--------|------|---------|-------------|
+| `id` | UUID | `gen_random_uuid()` | Primary key |
+| `mensaje` | TEXT | — | Human-readable activity description |
+| `tipo` | TEXT | `'sistema'` | Activity category |
+| `usuario_id` | UUID | NULL | User who triggered the activity |
+| `created_at` | TIMESTAMPTZ | `now()` | Timestamp of the activity |
+
+<Note>
+  All business data tables have Row Level Security enabled with a policy that grants full CRUD access to authenticated users. Access control is enforced at the application layer through role-based module visibility.
+</Note>
+
+## Migration SQL
+
+The following SQL is taken from migration `20260331181853` and defines the complete schema for user profiles and role management.
+
+```sql
+CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'facturador', 'vendedor', 'almacenista');
+
+CREATE TABLE public.profiles (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL UNIQUE,
+  full_name TEXT NOT NULL DEFAULT '',
+  avatar_url TEXT,
+  role app_role NOT NULL DEFAULT 'facturador',
+  sucursal TEXT NOT NULL DEFAULT 'Sede Central',
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Authenticated users can view all profiles"
+  ON public.profiles FOR SELECT
+  TO authenticated
+  USING (true);
+
+CREATE POLICY "Users can update their own profile"
+  ON public.profiles FOR UPDATE
+  TO authenticated
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can insert their own profile"
+  ON public.profiles FOR INSERT
+  TO authenticated
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO public.profiles (user_id, full_name)
+  VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'full_name', ''));
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+```

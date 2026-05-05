@@ -1,0 +1,71 @@
+---
+title: "Accounts receivable: tracking and collecting payments"
+description: "Monitor outstanding balances, identify overdue accounts, and manage your collections pipeline directly within Olympus Billing Solutions."
+---
+
+The Cuentas por Cobrar module gives you a real-time view of every open receivable in your business. Each account record is linked directly to an invoice, showing you the full amount billed, how much has been collected, and what remains outstanding. The module surfaces overdue accounts prominently so your collections team can act quickly, and provides summary metrics at the top of the screen so you always know the health of your receivables at a glance without having to run a report.
+
+## Summary metrics
+
+Four KPI cards appear at the top of the Cuentas por Cobrar screen, each refreshed automatically as payments are recorded and new invoices are issued:
+
+| Metric | Description |
+|--------|-------------|
+| **Total por Cobrar** | The combined outstanding balance across all open accounts (e.g. RD$ 230,200). This is the total you are owed today. |
+| **Vencidas** | The portion of the outstanding balance that is past due (e.g. RD$ 80,900). High values here indicate collections pressure. |
+| **Por Vencer** | Balances that are still within their payment terms but will come due soon (e.g. RD$ 149,300). Monitoring this helps you prepare for upcoming cash flow. |
+| **Cobradas este Mes** | Total payments received in the current calendar month (e.g. RD$ 55,200). Use this to track collections performance against your monthly targets. |
+
+<Tip>
+  Review the **Total por Cobrar** metric on the dashboard daily to stay on top of your collections pipeline. A rising balance combined with a growing **Vencidas** figure is an early signal that collection follow-up needs to be prioritized.
+</Tip>
+
+## Account statuses
+
+Every account in Cuentas por Cobrar carries one of three statuses:
+
+| Status | Meaning |
+|--------|---------|
+| **Vigente** | The account is within its payment terms and not yet due. No action required unless you want to send a proactive reminder. |
+| **Vencida** | The payment due date has passed. The status badge shows the number of days overdue in parentheses — for example, `Vencida (9d)` means the account is 9 days late. These rows are highlighted in red. |
+| **Cobrada** | The account has been fully paid and is closed. The balance is zero and no further collection activity is needed. |
+
+## Account record fields
+
+Each row in the accounts table contains the following fields:
+
+| Field | Description |
+|-------|-------------|
+| **ID** | Unique account identifier (e.g. `CXC-001`). |
+| **Factura** | The invoice number this account is linked to (e.g. `000061210`). |
+| **Cliente** | The customer name or company. |
+| **Monto** | The total amount invoiced. |
+| **Pagado** | The amount received from the client so far. |
+| **Pendiente** | The remaining balance (`Monto − Pagado`). This is the amount you still need to collect. |
+| **Vencimiento** | The payment due date (DD-MM-YYYY). |
+| **Estado** | Current status: `Vigente`, `Vencida (Nd)`, or `Cobrada`. |
+
+## Filtering accounts
+
+Use the filter buttons and search bar at the top of the table to narrow the list to the accounts you need:
+
+- **Todos** — shows all accounts regardless of status.
+- **Vigente** — shows only accounts within their payment terms.
+- **Vencida** — shows only overdue accounts, making it easy to pull a collections work list.
+- **Cobrada** — shows only fully paid and closed accounts.
+
+Type a client name or account ID into the search bar to find a specific account instantly.
+
+## Managing overdue accounts
+
+<Warning>
+  Overdue accounts (**Vencida**) are highlighted in red. Prioritize these for collection follow-up to minimize bad debt exposure.
+</Warning>
+
+To identify which overdue accounts to pursue first:
+
+1. Click the **Vencida** filter button to show only overdue accounts.
+2. Review the days overdue shown in each status badge (e.g. `Vencida (19d)` vs. `Vencida (4d)`). Sort by this value to surface the oldest debts first.
+3. Check the **Pendiente** column to understand the financial impact of each account. Large balances that have been overdue the longest should receive priority attention.
+4. Contact the client using the information on their customer record and log the outcome in your CRM or as a note on the invoice.
+5. Once a payment is received and recorded in Olympus, the **Pagado** and **Pendiente** values update automatically and the status changes to **Cobrada** when the balance reaches zero.

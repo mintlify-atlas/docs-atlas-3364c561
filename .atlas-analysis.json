@@ -1,0 +1,86 @@
+{
+  "projectType": "saas",
+  "projectName": "Olympus Billing Solutions",
+  "projectDescription": "A full-stack web-based ERP and billing platform for Dominican Republic businesses, featuring invoicing, inventory management, accounts receivable, multi-branch support, and role-based access control.",
+  "theme": "luma",
+  "primaryColor": "#1A4A8A",
+  "lightColor": "#2DB891",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Modules",
+            "pages": [
+              "modules/dashboard",
+              "modules/facturacion",
+              "modules/clientes",
+              "modules/productos-inventario",
+              "modules/cuentas-cobrar",
+              "modules/reportes"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Administration",
+        "groups": [
+          {
+            "group": "Users & Access",
+            "pages": [
+              "admin/usuarios-roles",
+              "admin/autenticacion"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "admin/configuracion-empresa",
+              "admin/sucursales",
+              "admin/facturacion-config",
+              "admin/regional"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "reference/database-schema",
+              "reference/tech-stack",
+              "reference/deployment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Invoice, order, and quotation management with status tracking",
+    "Multi-branch (sucursal) support with per-branch context",
+    "Role-based access control (Admin, Supervisor, Facturador, Vendedor, Almacenista)",
+    "Real-time inventory tracking with low-stock alerts and movement history",
+    "Accounts receivable management with aging and overdue tracking",
+    "Sales reporting with charts: weekly/monthly trends, by category, collections vs. pending",
+    "Supabase-powered authentication with automatic profile creation",
+    "Dominican Republic fiscal compliance (ITBIS, NCF series, RNC/Cédula)",
+    "Configurable print formats (Carta, Media Carta, Ticket 80mm)",
+    "Dark/light mode and regional settings (currency, timezone, language)"
+  ],
+  "publicApiSurface": [
+    "AuthContext: signIn(email, password), signUp(email, password, fullName), signOut()",
+    "AppContext: setActiveModule(module), setActiveSucursal(sucursal), addSucursal(name), updateSucursal(id, name), removeSucursal(id)",
+    "Modules: DashboardModule, FacturacionModule, ClientesModule, ProductosModule, InventarioModule, CuentasCobrarModule, ReportesModule, ConfiguracionModule, UsuariosModule",
+    "Supabase profiles table: id, user_id, full_name, avatar_url, role (app_role enum), sucursal",
+    "app_role enum: admin | supervisor | facturador | vendedor | almacenista",
+    "Document types: factura (FA), pedido, cotizacion",
+    "Invoice statuses: Activo, Pendiente, Cancelado"
+  ]
+}
